@@ -1,0 +1,282 @@
+<Window x:Class="FarkleOne.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:FarkleOne.ViewModels"
+        xmlns:ctrl="clr-namespace:FarkleOne.Controls"
+        Title="FarkleOne"
+        Width="1100" Height="700"
+        MinWidth="1100" MinHeight="700"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBackgroundBrush}">
+
+    <Window.DataContext>
+        <vm:GameViewModel/>
+    </Window.DataContext>
+
+    <!-- Outer gold border frame -->
+    <Border BorderBrush="{StaticResource GoldBrush}" BorderThickness="2" Margin="4">
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="200"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- LEFT PANEL: Human Player                                   -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <Border Grid.Column="0" Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource GoldBrush}"
+                    BorderThickness="0,0,1,0">
+                <StackPanel Margin="16,24,16,16" VerticalAlignment="Top">
+
+                    <TextBlock Text="YOU" Style="{StaticResource PlayerLabelStyle}"
+                               HorizontalAlignment="Center" Margin="0,0,0,4"/>
+
+                    <TextBlock Text="{Binding HumanPlayer.Name}"
+                               Style="{StaticResource PlayerNameStyle}"
+                               HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+                    <!-- Score display -->
+                    <TextBlock Text="{Binding HumanPlayer.TotalScore}"
+                               Style="{StaticResource ScoreTextStyle}"
+                               HorizontalAlignment="Center" Margin="0,0,0,4"/>
+
+                    <!-- Progress bar -->
+                    <ProgressBar Minimum="0" Maximum="10000"
+                                 Value="{Binding HumanPlayer.TotalScore, Mode=OneWay}"
+                                 Style="{StaticResource GoldProgressBar}"
+                                 Height="8" Margin="0,0,0,6"/>
+
+                    <TextBlock Text="/ 10,000" FontSize="10"
+                               Foreground="#608060"
+                               HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+                    <!-- On Board Badge -->
+                    <Border Style="{StaticResource OnBoardBadgeStyle}"
+                            HorizontalAlignment="Center"
+                            Visibility="{Binding HumanPlayer.IsOnBoard, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="ON BOARD" FontSize="10" FontWeight="Bold"
+                                   Foreground="{StaticResource GoldLightBrush}"
+                                   FontFamily="Segoe UI Semibold"/>
+                    </Border>
+
+                    <!-- Active indicator -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                Margin="0,16,0,0"
+                                Visibility="{Binding HumanPlayer.IsActivePlayer, Converter={StaticResource BoolToVisibility}}">
+                        <Ellipse Width="8" Height="8" Fill="#60FF60" Margin="0,0,6,0"
+                                 VerticalAlignment="Center"/>
+                        <TextBlock Text="YOUR TURN" FontSize="11" FontWeight="Bold"
+                                   Foreground="#60FF60" FontFamily="Segoe UI"/>
+                    </StackPanel>
+
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- CENTER: Game Area                                           -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="110"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="90"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <StackPanel Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="FARKLE" Style="{StaticResource TitleTextStyle}"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="Roll the dice. Press your luck."
+                               Style="{StaticResource SubtitleTextStyle}"
+                               HorizontalAlignment="Center" Margin="0,-4,0,0"/>
+                </StackPanel>
+
+                <!-- Game felt area -->
+                <Border Grid.Row="1"
+                        Background="{StaticResource TableFeltBrush}"
+                        BorderBrush="#2A6030"
+                        BorderThickness="1"
+                        Margin="12,0,12,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Status message -->
+                        <Border Grid.Row="0" Background="#0A200E"
+                                BorderBrush="#1A4020" BorderThickness="0,0,0,1"
+                                Padding="16,10">
+                            <TextBlock Text="{Binding StatusMessage}"
+                                       Style="{StaticResource StatusTextStyle}"/>
+                        </Border>
+
+                        <!-- Turn points display -->
+                        <StackPanel Grid.Row="1" Orientation="Horizontal"
+                                    HorizontalAlignment="Center" Margin="0,14,0,10">
+                            <TextBlock Text="Turn Points: " FontSize="16"
+                                       Foreground="#A0C0A0" VerticalAlignment="Center"
+                                       FontFamily="Segoe UI"/>
+                            <TextBlock Text="{Binding TurnPoints}"
+                                       Style="{StaticResource TurnPointsStyle}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Dice area -->
+                        <ItemsControl Grid.Row="2"
+                                      ItemsSource="{Binding Dice}"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="2" Columns="3"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <ctrl:DieControl Margin="10" DataContext="{Binding}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- Instructions hint -->
+                        <TextBlock Grid.Row="3" Margin="0,0,0,8"
+                                   HorizontalAlignment="Center"
+                                   FontSize="11" FontStyle="Italic"
+                                   Foreground="#507050"
+                                   Text="Click dice to select · Keep selected · Bank or Roll Again"/>
+
+                    </Grid>
+                </Border>
+
+                <!-- Action Bar -->
+                <Border Grid.Row="2" Background="#0A1E0E"
+                        BorderBrush="{StaticResource GoldBrush}"
+                        BorderThickness="0,1,0,0"
+                        Margin="12,0,12,0">
+                    <StackPanel Orientation="Horizontal"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Margin="0,0,0,0">
+
+                        <Button Content="ROLL DICE"
+                                Style="{StaticResource RollButtonStyle}"
+                                Command="{Binding RollCommand}"
+                                IsEnabled="{Binding CanRollBtn}"
+                                Margin="8,0"/>
+
+                        <Button Content="KEEP SELECTED"
+                                Style="{StaticResource BaseButtonStyle}"
+                                Command="{Binding ConfirmSelectionCommand}"
+                                IsEnabled="{Binding CanConfirmBtn}"
+                                Margin="8,0"/>
+
+                        <Button Content="BANK POINTS"
+                                Style="{StaticResource BankButtonStyle}"
+                                Command="{Binding BankCommand}"
+                                IsEnabled="{Binding CanBankBtn}"
+                                Margin="8,0"/>
+
+                        <Button Content="NEW GAME"
+                                Style="{StaticResource NewGameButtonStyle}"
+                                Command="{Binding NewGameCommand}"
+                                Margin="8,0"/>
+
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <!-- RIGHT PANEL: Computer Player                                -->
+            <!-- ═══════════════════════════════════════════════════════════ -->
+            <Border Grid.Column="2" Background="{StaticResource PanelBrush}"
+                    BorderBrush="{StaticResource GoldBrush}"
+                    BorderThickness="1,0,0,0">
+                <StackPanel Margin="16,24,16,16" VerticalAlignment="Top">
+
+                    <TextBlock Text="COMPUTER" Style="{StaticResource PlayerLabelStyle}"
+                               HorizontalAlignment="Center" Margin="0,0,0,4"/>
+
+                    <TextBlock Text="{Binding ComputerPlayer.Name}"
+                               Style="{StaticResource PlayerNameStyle}"
+                               HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+                    <!-- Score display -->
+                    <TextBlock Text="{Binding ComputerPlayer.TotalScore}"
+                               Style="{StaticResource ScoreTextStyle}"
+                               HorizontalAlignment="Center" Margin="0,0,0,4"/>
+
+                    <!-- Progress bar -->
+                    <ProgressBar Minimum="0" Maximum="10000"
+                                 Value="{Binding ComputerPlayer.TotalScore, Mode=OneWay}"
+                                 Style="{StaticResource GoldProgressBar}"
+                                 Height="8" Margin="0,0,0,6"/>
+
+                    <TextBlock Text="/ 10,000" FontSize="10"
+                               Foreground="#608060"
+                               HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+                    <!-- On Board Badge -->
+                    <Border Style="{StaticResource OnBoardBadgeStyle}"
+                            HorizontalAlignment="Center"
+                            Visibility="{Binding ComputerPlayer.IsOnBoard, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="ON BOARD" FontSize="10" FontWeight="Bold"
+                                   Foreground="{StaticResource GoldLightBrush}"
+                                   FontFamily="Segoe UI Semibold"/>
+                    </Border>
+
+                    <!-- AI Thinking indicator -->
+                    <StackPanel HorizontalAlignment="Center" Margin="0,16,0,0"
+                                Visibility="{Binding IsAiTurn, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="THINKING..." FontSize="11" FontWeight="Bold"
+                                   Foreground="#80E080" FontFamily="Segoe UI">
+                            <TextBlock.Triggers>
+                                <EventTrigger RoutedEvent="Loaded">
+                                    <BeginStoryboard>
+                                        <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                             From="0.3" To="1.0"
+                                                             Duration="0:0:0.7"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </TextBlock.Triggers>
+                        </TextBlock>
+                        <Ellipse Width="6" Height="6" Fill="#80E080"
+                                 HorizontalAlignment="Center" Margin="0,4,0,0">
+                            <Ellipse.Triggers>
+                                <EventTrigger RoutedEvent="Loaded">
+                                    <BeginStoryboard>
+                                        <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                            <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                             From="0" To="1"
+                                                             Duration="0:0:0.5"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </EventTrigger>
+                            </Ellipse.Triggers>
+                        </Ellipse>
+                    </StackPanel>
+
+                    <!-- Active indicator -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                                Margin="0,16,0,0"
+                                Visibility="{Binding ComputerPlayer.IsActivePlayer, Converter={StaticResource BoolToVisibility}}">
+                        <Ellipse Width="8" Height="8" Fill="#60FF60" Margin="0,0,6,0"
+                                 VerticalAlignment="Center"/>
+                        <TextBlock Text="ITS TURN" FontSize="11" FontWeight="Bold"
+                                   Foreground="#60FF60" FontFamily="Segoe UI"/>
+                    </StackPanel>
+
+                </StackPanel>
+            </Border>
+
+        </Grid>
+    </Border>
+</Window>

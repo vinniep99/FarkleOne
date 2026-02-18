@@ -1,0 +1,312 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:conv="clr-namespace:FarkleOne.Converters">
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- CONVERTERS                                                          -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <conv:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
+    <conv:BoolToVisibilityConverter x:Key="InverseBoolToVisibility" IsInverted="True"/>
+    <conv:DieStateToBackgroundConverter x:Key="DieStateToBackground"/>
+    <conv:DieStateToBorderConverter x:Key="DieStateToBorder"/>
+    <conv:DieStateToForegroundConverter x:Key="DieStateToForeground"/>
+    <conv:BoolToCursorConverter x:Key="DieClickableCursorConverter"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- COLOR PALETTE                                                       -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <Color x:Key="FeltGreenColor">#1A5C2A</Color>
+    <Color x:Key="FeltGreenDarkColor">#0F3D1A</Color>
+    <Color x:Key="FeltGreenLightColor">#22703A</Color>
+    <Color x:Key="GoldColor">#D4AF37</Color>
+    <Color x:Key="GoldLightColor">#F0D060</Color>
+    <Color x:Key="GoldDarkColor">#A07820</Color>
+    <Color x:Key="CrimsonColor">#8B0000</Color>
+    <Color x:Key="DarkPanelColor">#0D2B14</Color>
+    <Color x:Key="DarkerPanelColor">#081A0D</Color>
+    <Color x:Key="IvoryColor">#FFFFF0</Color>
+    <Color x:Key="OffWhiteColor">#E8F0E8</Color>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- BRUSHES                                                             -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <SolidColorBrush x:Key="FeltGreenBrush" Color="{StaticResource FeltGreenColor}"/>
+    <SolidColorBrush x:Key="GoldBrush" Color="{StaticResource GoldColor}"/>
+    <SolidColorBrush x:Key="GoldLightBrush" Color="{StaticResource GoldLightColor}"/>
+    <SolidColorBrush x:Key="CrimsonBrush" Color="{StaticResource CrimsonColor}"/>
+    <SolidColorBrush x:Key="DarkPanelBrush" Color="{StaticResource DarkPanelColor}"/>
+    <SolidColorBrush x:Key="IvoryBrush" Color="{StaticResource IvoryColor}"/>
+    <SolidColorBrush x:Key="OffWhiteBrush" Color="{StaticResource OffWhiteColor}"/>
+
+    <LinearGradientBrush x:Key="TableFeltBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#1A5C2A" Offset="0"/>
+        <GradientStop Color="#0F3D1A" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PanelBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#142B1C" Offset="0"/>
+        <GradientStop Color="#0A1A0E" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GoldGradientBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F0D060" Offset="0"/>
+        <GradientStop Color="#B08020" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GoldGradientHoverBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFE880" Offset="0"/>
+        <GradientStop Color="#C89028" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GreenButtonBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#2A7A40" Offset="0"/>
+        <GradientStop Color="#1A5C2A" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="CrimsonButtonBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#C02020" Offset="0"/>
+        <GradientStop Color="#7A0A0A" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="WindowBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#0D2010" Offset="0"/>
+        <GradientStop Color="#071408" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- BUTTON STYLES                                                       -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+    <Style x:Key="BaseButtonStyle" TargetType="Button">
+        <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="#1A3020"/>
+        <Setter Property="Background" Value="{StaticResource GoldGradientBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+        <Setter Property="BorderThickness" Value="2"/>
+        <Setter Property="Padding" Value="20,10"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6"
+                            Padding="{TemplateBinding Padding}">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" BlurRadius="6" ShadowDepth="2" Opacity="0.5"/>
+                        </Border.Effect>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{StaticResource GoldGradientHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="RenderTransform">
+                                <Setter.Value>
+                                    <TranslateTransform Y="1"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.4"/>
+                            <Setter Property="Cursor" Value="Arrow"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="RollButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontFamily" Value="Segoe UI Black"/>
+        <Setter Property="Padding" Value="28,12"/>
+        <Setter Property="Background" Value="{StaticResource GoldGradientBrush}"/>
+    </Style>
+
+    <Style x:Key="BankButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="{StaticResource GreenButtonBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource GoldLightBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6"
+                            Padding="{TemplateBinding Padding}">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" BlurRadius="6" ShadowDepth="2" Opacity="0.5"/>
+                        </Border.Effect>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#3A9A50" Offset="0"/>
+                                        <GradientStop Color="#2A7A40" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.4"/>
+                            <Setter Property="Cursor" Value="Arrow"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="NewGameButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+        <Setter Property="Background" Value="{StaticResource CrimsonButtonBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource IvoryBrush}"/>
+        <Setter Property="BorderBrush" Value="#C04040"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6"
+                            Padding="{TemplateBinding Padding}">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" BlurRadius="6" ShadowDepth="2" Opacity="0.5"/>
+                        </Border.Effect>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#E03030" Offset="0"/>
+                                        <GradientStop Color="#A01010" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- PROGRESS BAR STYLE                                                  -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+    <Style x:Key="GoldProgressBar" TargetType="ProgressBar">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Border CornerRadius="4" Background="#0A200E"
+                            BorderBrush="#2A5030" BorderThickness="1">
+                        <Grid>
+                            <Rectangle x:Name="PART_Track" Fill="Transparent"/>
+                            <Border x:Name="PART_Indicator" HorizontalAlignment="Left"
+                                    CornerRadius="4">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#A07820" Offset="0"/>
+                                        <GradientStop Color="#F0D060" Offset="0.5"/>
+                                        <GradientStop Color="#A07820" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- TEXT STYLES                                                         -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+    <Style x:Key="TitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Georgia"/>
+        <Setter Property="FontSize" Value="52"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#FFE880" Offset="0"/>
+                    <GradientStop Color="#D4AF37" Offset="0.5"/>
+                    <GradientStop Color="#A07820" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect Color="#000000" BlurRadius="8" ShadowDepth="3" Opacity="0.8"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SubtitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontStyle" Value="Italic"/>
+        <Setter Property="Foreground" Value="#A0C0A0"/>
+    </Style>
+
+    <Style x:Key="PlayerLabelStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI Semibold"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="#80A080"/>
+    </Style>
+
+    <Style x:Key="PlayerNameStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Georgia"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="Foreground" Value="{StaticResource GoldLightBrush}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+
+    <Style x:Key="ScoreTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI Light"/>
+        <Setter Property="FontSize" Value="42"/>
+        <Setter Property="Foreground" Value="{StaticResource IvoryBrush}"/>
+        <Setter Property="FontWeight" Value="Light"/>
+    </Style>
+
+    <Style x:Key="TurnPointsStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="22"/>
+        <Setter Property="Foreground" Value="{StaticResource GoldLightBrush}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <Style x:Key="StatusTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="Segoe UI"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="#C0E0C0"/>
+        <Setter Property="FontStyle" Value="Italic"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="OnBoardBadgeStyle" TargetType="Border">
+        <Setter Property="Background" Value="#2A6030"/>
+        <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="Padding" Value="6,3"/>
+    </Style>
+
+</ResourceDictionary>
